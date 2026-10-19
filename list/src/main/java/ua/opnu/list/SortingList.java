@@ -119,6 +119,8 @@ public class SortingList extends Application {
         // реалізує інтерфейс Comparable
 
         final boolean[] order = {true};
+        final boolean[] lastNameOrder = {true};
+        final boolean[] markOrder = {true};
 
         sortByNameButton.setOnAction(new EventHandler<ActionEvent>() {
             @Override
@@ -128,9 +130,21 @@ public class SortingList extends Application {
             }
         });
 
-        // TODO: Обробка натискання на кнопку "Сортувати за прізвищем"
+        sortByLastNameButton.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                students.sort(new LastNameSorter(lastNameOrder[0]));
+                lastNameOrder[0] = !lastNameOrder[0];
+            }
+        });
 
-        // TODO: Обробка натискання на кнопку "Сортувати за оцінкою"
+        sortByMarkButton.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                students.sort(new AvgMarkSorter(markOrder[0]));
+                markOrder[0] = !markOrder[0];
+            }
+        });
 
         // Створюємо горизонтальний ряд
         HBox hb = new HBox();

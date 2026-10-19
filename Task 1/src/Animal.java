@@ -1,5 +1,3 @@
-package ua.opnu.list;
-
 abstract class Animal {
 
     private String name;

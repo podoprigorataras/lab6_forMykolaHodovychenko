@@ -1,5 +1,3 @@
-package ua.opnu.list;
-
 interface Movable {
     void setX(double x);
     void setY(double y);

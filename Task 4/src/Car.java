@@ -1,5 +1,3 @@
-package ua.opnu.list;
-
 class Car implements Comparable{
 
     private int price;
